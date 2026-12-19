@@ -1,65 +1,147 @@
 # Silent Hill 3 Discord Rich Presence
 
+![Version](https://img.shields.io/badge/Version-1.0.0-blue)
+![Status](https://img.shields.io/badge/Status-Out%20of%20Beta-brightgreen)
+![Platform](https://img.shields.io/badge/Platform-Windows-blue)
+![Plugin](https://img.shields.io/badge/Plugin-ASI-orange)
+
 <img width="951" height="705" alt="Mod Promo" src="https://github.com/user-attachments/assets/5f83a45c-6816-4fe4-9e60-f220deb510bb" />
 
+## Official v1.0 Release – Out of Beta!
 
-Discord Rich Presence integration for the original PC version of **Silent Hill 3**.
+Silent Hill 3 Discord Rich Presence is a native ASI plugin
+that brings real-time gameplay information directly to your
+Discord profile.
 
-SH3RichPresence displays live game information on your Discord profile, including Heather's current location and health status.
+After extensive development and testing, the project is
+officially out of beta with a completely redesigned weapon
+detection system, improved reliability, and expanded
+diagnostic logging.
 
-The **ASI Edition** is now the recommended version. It runs directly inside Silent Hill 3 and does not require a separate application to remain open.
+## Screenshots
 
-> **Current Version:** SH3RichPresence ASI v0.5.0 Beta
-
----
+<!-- Insert promotional screenshots here -->
 
 ## Features
 
-- 🎮 Runs directly inside Silent Hill 3 as an ASI plugin
-- 📍 Live location tracking
-- ❤️ Live Heather health monitoring
-- 🟢 Fine / 🟡 Caution / 🔴 Danger health states
-- 🖼️ Custom Discord Rich Presence assets
-- 🌫️ Loading and transition detection
-- 🔄 Automatically updates Discord while playing
-- 🚫 No separate SH3RichPresence application required
+- Real-time location tracking
+- Live health percentage
+- Fine, Caution, and Danger health indicators
+- Dynamic equipped weapon detection
+- Persistent gameplay session timer
+- "Passing Through the Fog..." during area transitions
+- Automatic hiding of health and weapons during the Main Menu
+- Improved custom clothing mod compatibility
+- Native ASI integration
+- No separate application required
 
-Location detection currently includes areas throughout the game such as:
+## What's New in v1.0
 
-- Central Square Shopping Center
-- Happy Burger
-- Hazel Street Subway
-- Train
-- Sewers
-- Construction Site
-- Hilltop Center
-- Hilltop Center (Otherworld)
-- Bergen Street
-- Daisy Villa Apartments
-- Silent Hill Streets
-- Heaven's Night
-- Brookhaven Hospital
-- Church areas
-- Additional rooms and transitions
+### Redesigned Weapon Detection
 
-More locations and Discord assets are being added as development continues.
+- Completely rebuilt weapon detection system
+- Three primary weapon memory addresses
+- Two-out-of-three consensus detection
+- Safe single-byte memory reading
+- Automatic detection retries
+- Last-known valid weapon caching
+- Improved reliability across previously problematic areas
+- Improved compatibility with custom chrpl.arc files
+- Support for in-game costume changes
+- Support for suppressed Unlimited SMG detection
 
----
+Previously problematic areas, including Central Square
+Shopping Mall and Otherworld Hospital, have been successfully
+tested with the redesigned weapon detection system.
 
-# Installation
+### Improved Diagnostic Logging
 
-## ASI Edition — Recommended
+The diagnostic log now includes:
 
-➡️ [Download the Latest SH3RichPresence ASI Release](https://github.com/tenus69/SH3RichPresence/releases/latest)
+- Detected weapon names and IDs
+- Raw values from all three primary weapon memory addresses
+  when the detection result changes
+- Failed weapon detection consensus
+- Unreadable memory addresses
+- Currently displayed weapon status
+- Discord IPC connection diagnostics
 
-The release package contains:
+## Download
 
-```text
-SH3RichPresence-ASI-v0.4.0-Beta\
-│
-├── dinput8.dll
-├── discord-rpc.dll
-├── README.txt
-│
-└── scripts\
-    └── SH3RichPresence.asi
+[Download the latest release](https://github.com/tenus69/SH3RichPresence/releases/latest)
+
+## Installation
+
+1. Download the latest release.
+2. Extract the ZIP archive.
+3. Copy the included DLL files into your Silent Hill 3
+   installation directory, alongside sh3.exe.
+4. Start the Discord desktop application.
+5. Launch Silent Hill 3.
+
+If you already have a compatible ASI loader installed,
+you do not need to replace it.
+
+## Compatibility
+
+- Silent Hill 3 PC
+- Steam006 Silent Hill 3 PC Fix
+- Windows
+- Discord desktop application
+- Tested custom clothing mods
+- In-game costume changes
+
+## Troubleshooting
+
+If Discord Rich Presence does not appear:
+
+- Start Discord before launching the game.
+- Ensure Discord activity sharing is enabled.
+- Verify that all required DLL files are installed.
+- Avoid running multiple Discord clients simultaneously.
+- Ensure both applications have matching privilege levels.
+- Check the generated diagnostic log.
+
+Running both Discord and Silent Hill 3 as administrator
+has successfully resolved connection issues during previous
+testing. Try this if running both applications normally
+does not work.
+
+## Development Status
+
+**Version 1.0 is officially out of beta.**
+
+The weapon detection system is fully implemented. However,
+not every gameplay area, weapon variant, or custom character
+mod has been individually verified.
+
+Full-game validation remains a work in progress.
+
+Further testing, compatibility improvements, and location
+refinements will continue in future updates.
+
+## Reporting Issues
+
+Please include the following when reporting an issue:
+
+- Current in-game location
+- Equipped weapon
+- Installed character or clothing mods
+- Game executable or PC fix version
+- Diagnostic log file (remove personal information)
+
+[Report an issue](https://github.com/tenus69/SH3RichPresence/issues)
+
+## Credits
+
+Developed by **tenus69**.
+
+Special thanks to everyone who tested, supported, and
+provided feedback throughout beta development.
+
+## Disclaimer
+
+This is an unofficial fan-made modification and is not
+affiliated with Konami or Discord.
+
+**Enjoy your journey through the fog.**
