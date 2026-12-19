@@ -20,7 +20,38 @@ diagnostic logging.
 
 ## Screenshots
 
-<!-- Insert promotional screenshots here -->
+### Gameplay Showcase
+
+<p align="center">
+  <img src="docs/Promo%203.jpg" width="49%">
+  <img src="docs/Promo%204.jpg" width="49%">
+</p>
+
+### Dynamic Weapon Detection
+
+The redesigned weapon detection system automatically
+displays Heather's currently equipped weapon in Discord.
+
+<p align="center">
+  <img src="docs/Promo%205%20weapon%20detection.jpg" width="49%">
+  <img src="docs/Promo%206%20weapon%20detection.jpg" width="49%">
+</p>
+
+<p align="center">
+  <img src="docs/Weaponpromo1.png" width="49%">
+  <img src="docs/Weaponpromo2.png" width="49%">
+</p>
+
+### Real-Time Health Indicators
+
+Heather's health condition dynamically updates throughout
+gameplay.
+
+| Fine | Caution | Danger |
+| :---: | :---: | :---: |
+| ![Fine](docs/health_fine.png) | ![Caution](docs/health_caution.png) | ![Danger](docs/health_danger.png) |
+
+
 
 ## Features
 
