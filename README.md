@@ -23,6 +23,10 @@ diagnostic logging.
 ### Gameplay Showcase
 
 <p align="center">
+  <img src="docs/Mod%20Promo2.png" width="100%">
+</p>
+
+<p align="center">
   <img src="docs/Promo%203.jpg" width="49%">
   <img src="docs/Promo%204.jpg" width="49%">
 </p>
