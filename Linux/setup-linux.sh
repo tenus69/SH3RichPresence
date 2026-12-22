@@ -45,7 +45,9 @@ else
 fi
 
 echo ""
-echo "[3/5] Installing Rich Presence..."
+echo "[3/5] Installing dependencies and Rich Presence..."
+
+"$SCRIPTS/install-dependencies.sh" "$GAME"
 
 "$SCRIPTS/install-linux.sh" "$GAME"
 
