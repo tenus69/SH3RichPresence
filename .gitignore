@@ -24,3 +24,9 @@ x64/
 *.ilk
 *.tlog
 *.lastbuildstate
+
+# Linux build output
+/build-linux/
+
+# Local Linux compatibility diagnostics
+/diagnostics/

@@ -1,4 +1,4 @@
-#include <Windows.h>
+#include <windows.h>
 #include <fstream>
 #include <cstdint>
 #include <iomanip>
