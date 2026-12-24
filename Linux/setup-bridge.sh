@@ -6,13 +6,34 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
-if [[ $# -lt 1 ]]; then
-    echo "Usage: $0 <game-directory> [bridge-exe]"
+usage() {
+    echo "Usage: $0 <game-directory> [bridge-exe] [--prefix <wine-prefix>]" >&2
     exit 1
-fi
+}
+
+[[ $# -ge 1 ]] || usage
 
 GAME="$1"
-PREFIX="$("$ROOT/Linux/detect-prefix.sh" "$GAME")"
+shift
+
+BRIDGE_INPUT=""
+MANUAL_PREFIX=""
+
+if [[ $# -gt 0 && "$1" != "--prefix" ]]; then
+    BRIDGE_INPUT="$1"
+    shift
+fi
+
+if [[ $# -gt 0 ]]; then
+    [[ $# -eq 2 && "$1" == "--prefix" && -n "$2" ]] || usage
+    MANUAL_PREFIX="$2"
+fi
+
+if [[ -n "$MANUAL_PREFIX" ]]; then
+    PREFIX="$("$ROOT/Linux/detect-prefix.sh" "$GAME" --prefix "$MANUAL_PREFIX")"
+else
+    PREFIX="$("$ROOT/Linux/detect-prefix.sh" "$GAME")"
+fi
 BRIDGE="$PREFIX/drive_c/windows/bridge.exe"
 
 echo "========================================"
@@ -28,7 +49,7 @@ if [[ -f "$BRIDGE" ]]; then
     exit 0
 fi
 
-if [[ $# -lt 2 ]]; then
+if [[ -z "$BRIDGE_INPUT" ]]; then
     echo "[INFO] RPC bridge installation required."
     echo "Download the bridge from:"
     echo "https://github.com/EnderIce2/rpc-bridge/releases"
@@ -37,7 +58,10 @@ if [[ $# -lt 2 ]]; then
     exit 1
 fi
 
-BRIDGE_SOURCE="$(realpath -e "$2")"
+if ! BRIDGE_SOURCE="$(realpath -e -- "$BRIDGE_INPUT" 2>/dev/null)"; then
+    echo "[ERROR] bridge.exe path does not exist." >&2
+    exit 1
+fi
 
 if [[ ! -f "$BRIDGE_SOURCE" ]]; then
     echo "[ERROR] bridge.exe not found."
