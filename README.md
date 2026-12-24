@@ -1,13 +1,14 @@
 # Silent Hill 3 Discord Rich Presence
 
-![Version](https://img.shields.io/badge/Version-1.0.0-blue)
+![Windows](https://img.shields.io/badge/Windows-v1.0.0-blue)
+![Linux](https://img.shields.io/badge/Linux-v1.1.0-orange)
 ![Status](https://img.shields.io/badge/Status-Out%20of%20Beta-brightgreen)
-![Platform](https://img.shields.io/badge/Platform-Windows-blue)
+![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux-blue)
 ![Plugin](https://img.shields.io/badge/Plugin-ASI-orange)
 
 <img width="951" height="705" alt="Mod Promo" src="https://github.com/user-attachments/assets/5f83a45c-6816-4fe4-9e60-f220deb510bb" />
 
-## Official v1.0 Release – Out of Beta!
+## v1.1.0 – Linux Compatibility Update
 
 Silent Hill 3 Discord Rich Presence is a native ASI plugin
 that brings real-time gameplay information directly to your
@@ -17,6 +18,20 @@ After extensive development and testing, the project is
 officially out of beta with a completely redesigned weapon
 detection system, improved reliability, and expanded
 diagnostic logging.
+
+### Now available on Linux!
+
+Version 1.1.0 introduces Linux compatibility through Wine
+and Proton, including support for native Linux Discord.
+
+- Precompiled Linux-compatible ASI plugin
+- Guided installation scripts
+- Automatic and manual Wine prefix detection
+- Discord IPC bridge support
+- Optional persistent Discord socket relay
+- Safe installation backups and uninstallation
+
+The stable Windows v1.0.0 release remains unchanged.
 
 ## Screenshots
 
@@ -68,7 +83,8 @@ gameplay.
 - Automatic hiding of health and weapons during the Main Menu
 - Improved custom clothing mod compatibility
 - Native ASI integration
-- No separate application required
+- No separate Rich Presence application required on Windows
+- Linux compatibility through Wine and Proton
 
 ## What's New in v1.0
 
@@ -103,30 +119,68 @@ The diagnostic log now includes:
 
 ## Download
 
-[Download the latest release](https://github.com/tenus69/SH3RichPresence/releases/latest)
+| Platform | Version | Download |
+| --- | --- | --- |
+| Windows | v1.0.0 | [Download Windows](https://github.com/tenus69/SH3RichPresence/releases/tag/v1.0.0) |
+| Linux | v1.1.0 | [Linux release](https://github.com/tenus69/SH3RichPresence/releases/tag/v1.1.0) |
+
+Download only the package intended for your operating system.
 
 ## Installation
 
-1. Download the latest release.
+### Windows
+
+1. Download the Windows v1.0.0 release.
 2. Extract the ZIP archive.
-3. Copy the included DLL files into your Silent Hill 3
-   installation directory, alongside sh3.exe.
+3. Copy the included DLL files and scripts folder into your
+   Silent Hill 3 installation directory, alongside sh3.exe.
 4. Start the Discord desktop application.
 5. Launch Silent Hill 3.
 
 If you already have a compatible ASI loader installed,
 you do not need to replace it.
 
+### Linux
+
+Download and extract the Linux v1.1.0 release.
+
+Follow the [Linux Installation Guide](Linux/README-Linux.md)
+for the complete guided setup process.
+
+A precompiled ASI is included. Compilation is not required
+when using the release package.
+
+Do not install the Windows ASI on Linux.
+
 ## Compatibility
+
+### Windows
 
 - Silent Hill 3 PC
 - Steam006 Silent Hill 3 PC Fix
-- Windows
 - Discord desktop application
 - Tested custom clothing mods
 - In-game costume changes
 
+### Linux
+
+Tested configuration:
+
+- Fedora KDE
+- Heroic Games Launcher (Flatpak)
+- GE-Proton9-27
+- Native Linux Discord
+- RPC Bridge v1.4.1.4
+- Steam006 Silent Hill 3 PC Fix
+
+Other distributions, Wine versions, Proton versions,
+and launchers may work but require additional validation.
+
 ## Troubleshooting
+
+Linux users should consult the [Linux Installation Guide](Linux/README-Linux.md).
+
+### Windows Troubleshooting
 
 If Discord Rich Presence does not appear:
 
@@ -144,7 +198,12 @@ does not work.
 
 ## Development Status
 
-**Version 1.0 is officially out of beta.**
+**Windows v1.0.0 is officially out of beta.**
+
+**Linux v1.1.0 introduces initial Linux compatibility.**
+
+Fresh automated relay creation and gameplay with external
+game directories require additional runtime validation.
 
 The weapon detection system is fully implemented. However,
 not every gameplay area, weapon variant, or custom character
